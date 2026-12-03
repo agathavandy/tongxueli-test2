@@ -45,18 +45,17 @@
   }
 
   // ---------- 單元標題卡 ----------
-  // 「五上」徽章壓在白框上方邊線，並與下方文字齊左；文字整體水平置中
+  // 「五上」徽章壓在白框上方邊線，並與下方文字齊左；標題整體在白框內水平置中（所有尺寸）
   &__unit {
     @include card;
     margin: 1.875rem -0.5rem 0;         // 左右加寬
     padding: 1.5rem 0.5rem 1.125rem;
     text-align: center;
 
-    // 小尺寸：整塊齊左
+    // 小尺寸：左右留白加大，標題仍維持左右置中
     @media (max-width: $bp-sm - 1px) {
       padding-left: 1rem;
       padding-right: 1rem;
-      text-align: left;
     }
 
     @include up($bp-md) {
@@ -98,6 +97,7 @@
   // 單元名稱：預設一行，放不下時才斷行（見 .is-wrap）
   &__name {
     margin: 0;
+    text-align: center;             // 標題文字置中（斷行時兩行都置中）
     white-space: nowrap;
     // 各斷點字級，確保一行放得下
     @include steps(font-size, (base: 1.2rem, xs: 1.3rem, sm: 1.4rem, md: 1.6rem, lg: 1.7rem));
