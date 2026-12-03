@@ -1,0 +1,11 @@
+// ==========================================================
+// main.scss — 進入點：只負責匯入各模組
+// 編譯：sass scss/main.scss css/main.css --style=compressed
+// 開發：sass --watch scss/main.scss css/main.css
+// ==========================================================
+@use "base";
+@use "header";
+@use "progress";
+@use "question";
+@use "result";
+@use "figure";

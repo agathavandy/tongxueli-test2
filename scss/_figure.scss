@@ -1,0 +1,18 @@
+// ==========================================================
+// _figure.scss — 題目附圖（SVG）樣式
+// ==========================================================
+@use "variables" as *;
+
+.fig {
+  font-family: $font-base;
+
+  &__shape { stroke: #2b3a4a; stroke-width: 2; stroke-linejoin: round; }
+  &__tri   { fill: #e3efff; }
+  &__para  { fill: #fdebd3; }
+  &__trap  { fill: #e3f6df; }
+  &__dash  { stroke: #2b3a4a; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+  &__right { stroke: #2b3a4a; stroke-width: 1.3; fill: none; }
+  &__label { font-size: 13px; fill: #1f2a37; }
+  &__ask   { font-size: 13px; fill: $color-wrong; font-weight: 700; }
+  &__note  { font-size: 12px; fill: $text-sub; }
+}

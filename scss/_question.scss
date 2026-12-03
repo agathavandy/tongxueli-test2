@@ -1,0 +1,205 @@
+// ==========================================================
+// _question.scss — 題目卡、選項、回饋、按鈕
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+.q-card {
+  @include card;
+  padding: 1.125rem 1rem 1.25rem;
+  animation: slideIn .35s ease;
+
+  @include up($bp-md) { padding: 1.625rem 1.75rem 1.75rem; }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem;
+    margin-bottom: 0.625rem;
+  }
+
+  &__no {
+    font-weight: 900;
+    font-size: 1.15rem;
+    color: $brand-blue;
+  }
+
+  &__score {
+    font-size: .85rem;
+    color: $text-sub;
+  }
+
+  &__text {
+    margin: 0 0 0.75rem;
+    font-size: 1.08rem;
+    font-weight: 500;
+  }
+
+  &__figure {
+    display: flex;
+    justify-content: center;
+    margin: 0.25rem 0 1rem;
+    padding: 0.625rem;
+    border-radius: $radius-sm;
+    background: #f8fbff;
+    border: 1px dashed $line;
+
+    svg {
+      width: 100%;
+      max-width: 20rem;
+      height: auto;
+    }
+  }
+}
+
+// 單元標籤：一、【基礎題】…
+.section-tag {
+  display: inline-block;
+  padding: .15em .8em;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: .9rem;
+
+  @each $key, $c in $section-colors {
+    &--#{$key} { background: $c; }
+  }
+}
+
+// ---------- 選項 ----------
+.options {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include up($bp-sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.625rem 2.75rem 0.625rem 0.75rem;
+  border: 2px solid $line;
+  border-radius: $radius;
+  background: #fff;
+  color: $text;
+  font: inherit;
+  font-size: 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .1s;
+
+  &:hover:not(:disabled) { border-color: $brand-blue; background: #f2f7fd; }
+  &:active:not(:disabled) { transform: scale(.98); }
+  &:disabled { cursor: default; }
+
+  &__key {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: $brand-blue;
+    color: #fff;
+    font-weight: 800;
+  }
+
+  &__mark {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    font-size: 1.5rem;
+    font-weight: 900;
+    transition: transform .25s cubic-bezier(.5, 1.8, .5, 1);
+  }
+
+  &--correct {
+    border-color: $color-correct;
+    background: rgba($color-correct, .08);
+    .option__key { background: $color-correct; }
+    .option__mark { color: $color-correct; transform: translateY(-50%) scale(1); }
+  }
+
+  &--wrong {
+    border-color: $color-wrong;
+    background: rgba($color-wrong, .07);
+    animation: shake .4s;
+    .option__key { background: $color-wrong; }
+    .option__mark { color: $color-wrong; transform: translateY(-50%) scale(1); }
+  }
+
+  &--dim { opacity: .55; }
+}
+
+// ---------- 回饋區 ----------
+.feedback {
+  margin-top: 1rem;
+  padding: 0.875rem;
+  border-radius: $radius;
+  text-align: center;
+  animation: pop .3s ease;
+
+  &__msg {
+    margin: 0 0 0.625rem;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+
+  &__note {
+    margin: -4px 0 0.625rem;
+    font-size: .9rem;
+    color: $text-sub;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+
+  &--correct {
+    background: rgba($color-correct, .1);
+    .feedback__msg { color: $color-correct; }
+  }
+  &--wrong {
+    background: rgba($color-wrong, .08);
+    .feedback__msg { color: $color-wrong; }
+  }
+}
+
+.btn {
+  @include btn($brand-blue);
+
+  &--retry { @include btn($brand-yellow, $text); }
+  &--next  { @include btn($brand-blue); }
+  &--green { @include btn($color-correct); }
+  &--ghost {
+    @include btn(#fff, $brand-blue);
+    border: 2px solid $brand-blue;
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes shake {
+  0%, 100% { translate: 0; }
+  25% { translate: -6px; }
+  75% { translate: 6px; }
+}

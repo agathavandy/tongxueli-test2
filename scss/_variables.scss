@@ -1,0 +1,60 @@
+// ==========================================================
+// _variables.scss — 全站設計變數（要改顏色、字級只改這裡）
+// ==========================================================
+
+// 品牌色（取自童學力 logo）
+$brand-blue:      #01519f;
+$brand-blue-dark: #013a73;
+$brand-green:     #7cc943;
+$hl-color:        #43af41;   // 「數學」綠字
+$brand-green-lt:  #e9f7dc;
+$brand-yellow:    #ffc93c;
+
+// 狀態色
+$color-correct:   #2fb344;
+$color-wrong:     #e5484d;
+$color-pending:   #d5dce6;
+$color-current:   $brand-yellow;
+
+// 中性色
+$text:            #1f2a37;
+$title-color:     #111111;   // 標題深黑
+$grade-color:     #2ea08c;   // 年級徽章「五上」
+$topic-color:     #3466b7;   // 單元名稱
+$sub-color:       #4c4c4c;   // 「試題測驗」小字
+$text-sub:        #5b6676;
+$bg:              #f3f8fd;
+$card:            #ffffff;
+$line:            #e3e9f1;
+
+// 題型標籤色（一、基礎題 二、一般題 三、進階題）
+$section-colors: (
+  basic:    #366cc5,
+  normal:   #366cc5,
+  advanced: #366cc5
+);
+
+// 字型
+$font-base: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+// 尺寸
+$radius-sm: 10px;
+$radius:    16px;
+$radius-lg: 24px;
+$shadow:    0 6px 20px rgba(1, 81, 159, .10);
+$max-width: 760px;
+
+// ---------- 斷點（手機優先，最小設計尺寸 390px） ----------
+$bp-xs: 390px;    // 小手機（設計最小尺寸）
+$bp-sm: 576px;    // 大手機
+$bp-md: 768px;    // 平板
+$bp-lg: 1024px;   // 桌機
+
+// 各斷點的根字級：整站以 rem 為單位，文字、間距、元件尺寸都跟著縮放
+$root-font: (
+  base: 14.5px,   // < 390px（更窄的裝置也不跑版）
+  xs:   16px,     // ≥ 390px
+  sm:   17px,     // ≥ 576px
+  md:   18px,     // ≥ 768px
+  lg:   18px      // ≥ 1024px
+);

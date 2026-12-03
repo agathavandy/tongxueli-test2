@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NMVWDWXL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>國小數學試題測驗｜五年級(上) 四則運算｜童學力</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- 頁首：Logo + 大標 + 單元標題 -->
+    <header class="site-header">
+      <div class="site-header__top">
+        <img class="site-header__logo" src="images/logo.png" alt="童學力 Learn・Play・Grow">
+        <h1 class="site-header__title">國小<span class="site-header__hl">數學</span>試題測驗</h1>
+      </div>
+      <div class="site-header__unit">
+        <div class="site-header__unit-inner">
+          <span class="site-header__grade">五上</span>
+          <p class="site-header__name"><strong class="site-header__topic">【四則運算】</strong><span class="site-header__sub">試題測驗</span></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- 進度燈號 -->
+    <nav class="progress" aria-label="作答進度">
+      <ol class="progress__list" id="progressList"></ol>
+      <p class="progress__text" id="progressText"></p>
+    </nav>
+
+    <!-- 題目區 -->
+    <section id="quizView"></section>
+
+    <!-- 成績區 -->
+    <section id="resultView" class="is-hidden"></section>
+
+  </main>
+
+  <!-- 載入順序：題庫 → 流程 → 單元標題斷行偵測 -->
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/unit-title.js"></script>
+</body>
+</html>

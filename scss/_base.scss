@@ -1,0 +1,45 @@
+// ==========================================================
+// _base.scss — 基礎重設與版面
+// ==========================================================
+@use "variables" as *;
+@use "mixins" as *;
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  @include steps(font-size, $root-font);
+}
+
+body {
+  margin: 0;
+  font-family: $font-base;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: $text;
+  background:
+    radial-gradient(circle at 10% 0%, rgba($brand-green, .18), transparent 40%),
+    radial-gradient(circle at 100% 30%, rgba($brand-blue, .10), transparent 45%),
+    $bg;
+  min-height: 100vh;
+
+}
+
+.container {
+  width: 100%;
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 1rem 0.875rem 3rem;
+
+  @include up($bp-md) { padding: 1.75rem 1.5rem 4rem; }
+}
+
+.is-hidden { display: none !important; }
+
+// 不斷行（題目中的算式）
+.nowrap { white-space: nowrap; }
+
+button:focus-visible {
+  outline: 3px solid $brand-yellow;
+  outline-offset: 2px;
+}

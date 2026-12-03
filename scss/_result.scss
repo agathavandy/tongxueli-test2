@@ -1,0 +1,169 @@
+// ==========================================================
+// _result.scss — 成績頁、錯題清單、解答
+// ==========================================================
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+.result {
+  @include card;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  animation: pop .4s ease;
+
+  @include up($bp-md) { padding: 2rem 1.875rem; }
+
+  // 圖示、「你的分數」、分數同一列
+  &__head {
+    display: flex;
+    align-items: center;        // 星星、文字、分數垂直置中
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: max(15px, .9375rem);        // 圖示、文字、分數之間至少 15px
+    white-space: nowrap;
+    margin-bottom: max(15px, .9375rem); // 與下方鼓勵文字至少 15px
+  }
+
+  &__star {
+    display: inline-flex;
+    gap: 2px;                   // 三顆星星
+    @include steps(font-size, (base: 1.35rem, xs: 1.45rem, sm: 1.8rem, md: 2.1rem));
+    line-height: 1;
+  }
+
+  &__label {
+    line-height: 1;
+    @include steps(font-size, (base: .95rem, xs: 1rem, sm: 1.1rem, md: 1.15rem));
+    font-weight: 700;
+    color: $text-sub;
+  }
+
+  &__score {
+    @include steps(font-size, (base: 2.5rem, xs: 2.6rem, sm: 3.1rem, md: 3.4rem));
+    font-weight: 900;
+    line-height: 1.1;
+    color: $brand-blue;
+
+    display: inline-flex;
+    align-items: center;        // 「/ 100 分」與分數數字上下置中
+
+    small {
+      margin-left: .15em;
+      font-size: .3332em;       // 維持原本大小（分數縮小後補回）
+      color: $text-sub;
+    }
+  }
+
+  &__cheer {
+    margin: 0 auto 1.25rem;
+    max-width: 30rem;
+    padding: 0.75rem 1rem;
+    border-radius: $radius;
+    background: $brand-green-lt;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: color.adjust($brand-green, $lightness: -25%);
+  }
+
+  &__subtitle {
+    margin: 0 0 0.625rem;
+    font-size: 1.05rem;
+    color: $text;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.625rem;
+    margin-top: 1.375rem;
+  }
+}
+
+// 錯題號按鈕
+.wrong-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__btn {
+    @include btn($color-wrong);
+    min-width: 0;
+    min-height: 0;              // 取消按鈕預設 48px 高度
+    padding: .3em .95em;
+    font-size: 1rem;            // 原 1.05rem，縮小約 5%
+    line-height: 1.5;
+
+    &.is-active {
+      background: $brand-blue;
+      box-shadow: 0 0 0 3px rgba($brand-blue, .25);
+    }
+  }
+}
+
+.perfect {
+  margin: 0;
+  font-weight: 700;
+  color: $color-correct;
+}
+
+// 解答卡
+.solution {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: $radius;
+  border: 2px solid $line;
+  background: #fbfdff;
+  text-align: left;
+  animation: slideIn .3s ease;
+
+  &__title {
+    margin: 0 0 0.375rem;
+    font-size: 1.1rem;
+    color: $brand-blue;
+  }
+
+  &__q { margin: 0 0 0.625rem; }
+
+  &__figure svg {
+    display: block;
+    width: 100%;
+    max-width: 17.5rem;
+    margin: 0 auto 0.625rem;
+  }
+
+  &__yours {
+    margin: 0 0 0.625rem;
+    font-size: .95rem;
+    color: $color-wrong;
+  }
+
+  &__steps {
+    margin: 0 0 0.625rem;
+    padding: 0.75rem 0.875rem 0.75rem 2.125rem;
+    border-radius: $radius-sm;
+    background: #fff;
+    border-left: 5px solid $brand-green;
+    font-family: $font-base;
+    font-size: 1.05rem;
+
+    li + li { margin-top: 0.25rem; }
+  }
+
+  // 算式不從中間斷開
+  &__expr {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  &__answer {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: $color-correct;
+  }
+}

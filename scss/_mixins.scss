@@ -1,0 +1,75 @@
+// ==========================================================
+// _mixins.scss — 共用 mixin
+// ==========================================================
+@use "sass:map";
+@use "sass:math";
+@use "sass:list";
+@use "sass:string";
+@use "variables" as *;
+
+// 響應式：手機優先，往上擴充
+// 用法：@include up($bp-sm) { ... }
+@mixin up($bp) {
+  @media (min-width: $bp) { @content; }
+}
+
+// 依斷點逐級設定同一屬性
+// 用法：@include steps(font-size, (base: 1rem, sm: 1.2rem, md: 1.4rem));
+@mixin steps($prop, $values) {
+  $bps: (xs: $bp-xs, sm: $bp-sm, md: $bp-md, lg: $bp-lg);
+  @each $key, $val in $values {
+    @if $key == base {
+      #{$prop}: $val;
+    } @else {
+      @media (min-width: map.get($bps, $key)) { #{$prop}: $val; }
+    }
+  }
+}
+
+@mixin card {
+  background: $card;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+@mixin btn($bg, $fg: #fff) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4em;
+  min-height: 48px;           // 手指好點
+  padding: .6em 1.4em;
+  border: 0;
+  border-radius: 999px;
+  background: $bg;
+  color: $fg;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+  &:hover  { filter: brightness(1.06); }
+  &:active { transform: scale(.96); }
+}
+
+@function section-color($key) {
+  @return map.get($section-colors, $key);
+}
+
+
+// 環形 text-shadow：做出圓角、均勻的文字描邊
+// $r 描邊粗細、$color 顏色、$steps 取樣點數（越多越圓滑）
+@function ring-shadow($r, $color, $steps: 24) {
+  $shadows: ();
+  @for $i from 0 to $steps {
+    $a: math.div(360deg * $i, $steps);
+    $shadows: list.append($shadows, (math.cos($a) * $r) (math.sin($a) * $r) 0 $color, comma);
+  }
+  @return $shadows;
+}
+
+// 對話框圖形（data URI SVG，水平反轉：尾巴在左下），$color 為填色
+@function bubble-svg($color) {
+  $hex: string.slice(#{$color}, 2);   // 去掉 #
+  @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80' preserveAspectRatio='none'%3E%3Cpath transform='matrix(-1 0 0 1 120 0)' fill='%23#{$hex}' d='M60 4C93 4 116 18 116 36c0 12-9 22-23 28l10 14-23-11c-6 1-13 1-20 1C27 68 4 54 4 36S27 4 60 4z'/%3E%3C/svg%3E");
+}
